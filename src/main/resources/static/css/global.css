@@ -1,0 +1,360 @@
+/* =================================
+   CINEBOOK GLOBAL DESIGN SYSTEM
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+
+    --primary: #E63946;
+    --primary-dark: #C92A36;
+
+    --secondary: #171923;
+
+    --background: #F7F8FA;
+
+    --white: #FFFFFF;
+
+    --text-dark: #20232E;
+
+    --text-muted: #777D8A;
+
+    --border: #E5E7EB;
+
+    --success: #16A34A;
+
+    --warning: #F59E0B;
+
+    --danger: #DC2626;
+
+    --radius: 12px;
+
+    --shadow:
+        0 4px 15px rgba(0,0,0,0.06);
+
+    --transition: all 0.3s ease;
+}
+
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+
+    background: var(--background);
+
+    color: var(--text-dark);
+
+    line-height: 1.6;
+
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* CONTAINER */
+
+.main-container {
+
+    width: 92%;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+}
+
+
+/* NAVBAR */
+
+.main-navbar {
+
+    background: var(--white);
+
+    padding: 15px 0;
+
+    box-shadow: var(--shadow);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+
+.brand-logo {
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    color: var(--primary);
+
+}
+
+.brand-logo span {
+    color: var(--secondary);
+}
+
+.nav-link {
+
+    font-weight: 500;
+
+    color: var(--text-dark);
+
+    transition: var(--transition);
+
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+
+/* BUTTONS */
+
+.btn-primary-custom {
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    border: none;
+
+    padding: 11px 22px;
+
+    border-radius: 8px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+
+}
+
+.btn-primary-custom:hover {
+
+    background: var(--primary-dark);
+
+    color: var(--white);
+
+    transform: translateY(-2px);
+
+}
+
+.btn-outline-custom {
+
+    border: 1px solid var(--primary);
+
+    color: var(--primary);
+
+    background: transparent;
+
+    padding: 10px 20px;
+
+    border-radius: 8px;
+
+}
+
+.btn-outline-custom:hover {
+
+    background: var(--primary);
+
+    color: var(--white);
+
+}
+
+
+/* PAGE HEADER */
+
+.page-header {
+
+    padding: 35px 0;
+
+}
+
+.page-title {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+.page-subtitle {
+
+    color: var(--text-muted);
+
+    margin-top: 5px;
+
+}
+
+
+/* CARDS */
+
+.custom-card {
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    padding: 20px;
+
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+
+}
+
+.custom-card:hover {
+
+    transform: translateY(-4px);
+
+}
+
+
+/* FORM ELEMENTS */
+
+.form-control,
+.form-select {
+
+    padding: 11px 14px;
+
+    border-radius: 8px;
+
+    border: 1px solid var(--border);
+
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
+
+}
+
+
+/* TABLES */
+
+.custom-table {
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+}
+
+.custom-table th {
+
+    background: #F1F2F5;
+
+    font-weight: 600;
+
+    padding: 15px;
+
+}
+
+.custom-table td {
+
+    padding: 15px;
+
+    vertical-align: middle;
+
+}
+
+
+/* STATUS BADGES */
+
+.status-success {
+
+    background: #DCFCE7;
+
+    color: #15803D;
+
+}
+
+.status-pending {
+
+    background: #FEF3C7;
+
+    color: #B45309;
+
+}
+
+.status-danger {
+
+    background: #FEE2E2;
+
+    color: #B91C1C;
+
+}
+
+.status-badge {
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* FOOTER */
+
+.main-footer {
+
+    background: var(--secondary);
+
+    color: var(--white);
+
+    padding: 35px 0;
+
+    margin-top: 60px;
+
+}
+
+.main-footer p {
+
+    color: #A0A5B1;
+
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .main-container {
+        width: 94%;
+    }
+
+    .custom-card {
+        padding: 15px;
+    }
+
+}

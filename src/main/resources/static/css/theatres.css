@@ -1,0 +1,24 @@
+.search-box {
+    max-width: 230px;
+}
+
+.table td {
+    font-size: 13px;
+}
+
+.table th {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.table td:last-child {
+    white-space: nowrap;
+}
+
+@media(max-width:768px) {
+
+    .search-box {
+        max-width: 150px;
+    }
+
+}

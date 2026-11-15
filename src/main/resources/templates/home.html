@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${pageTitle}">CineBook | Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <!-- Home CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/home.css}">
+
+</head>
+
+<body>
+
+
+<!-- =====================================
+     NAVBAR
+===================================== -->
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="hero-tag">
+
+                    <i class="bi bi-camera-reels"></i>
+
+                    YOUR CINEMA EXPERIENCE STARTS HERE
+
+                </span>
+
+                <h1 class="hero-title">
+
+                    Experience Movies.
+
+                    <span>Book Your Moments.</span>
+
+                </h1>
+
+                <p class="hero-description">
+
+                    Discover the latest movies, explore nearby
+                    theatres and book your favourite seats
+                    effortlessly with CineBook.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a th:href="@{/movies}"
+                       class="btn hero-primary-btn">
+
+                        Explore Movies
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    <a href="#trending"
+                       class="btn hero-secondary-btn">
+
+                        Trending Movies
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-5 hero-right">
+
+                <div class="hero-info-card">
+
+                    <div class="hero-icon">
+
+                        <i class="bi bi-ticket-perforated"></i>
+
+                    </div>
+
+                    <h4>Book Your Tickets</h4>
+
+                    <p>
+                        Your favourite movie is just
+                        a few clicks away.
+                    </p>
+
+                    <a th:href="@{/movies}"
+                       class="hero-card-link">
+
+                        Book Now
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     QUICK SEARCH SECTION
+===================================== -->
+
+<section class="search-section">
+
+    <div class="container">
+
+        <div class="search-box">
+
+            <div class="search-input-wrapper">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       id="homeSearch"
+                       placeholder="Search movies, genres or languages...">
+
+            </div>
+
+            <a th:href="@{/movies}"
+               class="btn search-button">
+
+                Search Movies
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     MOVIE CATEGORY SECTION
+===================================== -->
+
+<section class="category-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    EXPLORE BY CATEGORY
+                </span>
+
+                <h2>Browse Categories</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <a th:href="@{/movies}"
+               class="category-card">
+
+                <i class="bi bi-lightning-charge-fill"></i>
+
+                <span>Action</span>
+
+            </a>
+
+
+            <a th:href="@{/movies}"
+               class="category-card">
+
+                <i class="bi bi-heart-fill"></i>
+
+                <span>Romance</span>
+
+            </a>
+
+
+            <a th:href="@{/movies}"
+               class="category-card">
+
+                <i class="bi bi-emoji-laughing-fill"></i>
+
+                <span>Comedy</span>
+
+            </a>
+
+
+            <a th:href="@{/movies}"
+               class="category-card">
+
+                <i class="bi bi-ghost"></i>
+
+                <span>Horror</span>
+
+            </a>
+
+
+            <a th:href="@{/movies}"
+               class="category-card">
+
+                <i class="bi bi-stars"></i>
+
+                <span>Drama</span>
+
+            </a>
+
+
+            <a th:href="@{/movies}"
+               class="category-card">
+
+                <i class="bi bi-globe"></i>
+
+                <span>Sci-Fi</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     TRENDING MOVIES
+===================================== -->
+
+<section class="trending-section" id="trending">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    NOW SHOWING
+                </span>
+
+                <h2>Trending Movies</h2>
+
+                <p>
+                    Discover movies everyone is talking about.
+                </p>
+
+            </div>
+
+            <a th:href="@{/movies}"
+               class="view-all-btn">
+
+                View All
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- Movie Cards -->
+
+        <div class="row g-4"
+             id="trendingMovieContainer">
+
+
+            <!-- Dynamic Movie Card -->
+
+            <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6"
+                 th:each="movie : ${trendingMovies}">
+
+                <div class="movie-card">
+
+                    <div class="movie-poster-wrapper">
+
+                        <img th:src="${movie.posterUrl}"
+                             th:alt="${movie.title}"
+                             class="movie-poster"
+                             loading="lazy">
+
+                        <span class="movie-rating">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            <span th:text="${movie.rating != null ? movie.rating : 'N/A'}">
+                                8.5
+                            </span>
+
+                        </span>
+
+                        <div class="movie-hover-overlay">
+
+                            <a th:href="@{/movies/{id}(id=${movie.id})}"
+                               class="quick-view-btn">
+
+                                View Details
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="movie-details">
+
+                        <h5 th:text="${movie.title}">
+                            Movie Title
+                        </h5>
+
+                        <p class="movie-genre"
+                           th:text="${movie.genre}">
+
+                            Action | Thriller
+
+                        </p>
+
+                        <div class="movie-footer">
+
+                            <span th:text="${movie.language}">
+                                Telugu
+                            </span>
+
+                            <a th:href="@{/movies/{id}(id=${movie.id})}"
+                               class="book-btn">
+
+                                Book
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div class="col-12"
+                 th:if="${#lists.isEmpty(trendingMovies)}">
+
+                <div class="empty-movies">
+
+                    <i class="bi bi-film"></i>
+
+                    <h4>No Movies Available</h4>
+
+                    <p>
+                        Movies will appear here once
+                        they are added by the administrator.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     WHY CHOOSE CINEBOOK
+===================================== -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="text-center features-heading">
+
+            <span class="section-label">
+                WHY CINEBOOK
+            </span>
+
+            <h2>Everything You Need for a Perfect Movie Night</h2>
+
+            <p>
+                We make your movie booking experience simple,
+                comfortable and enjoyable.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="bi bi-lightning-charge"></i>
+
+                    </div>
+
+                    <h4>Quick Booking</h4>
+
+                    <p>
+                        Book your movie tickets in just
+                        a few simple steps.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                    </div>
+
+                    <h4>Nearby Theatres</h4>
+
+                    <p>
+                        Explore theatres and find
+                        convenient showtimes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <h4>Secure Booking</h4>
+
+                    <p>
+                        Enjoy a reliable and secure
+                        movie ticket booking experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     STATISTICS SECTION
+===================================== -->
+
+<section class="statistics-section">
+
+    <div class="container">
+
+        <div class="row text-center g-4">
+
+            <div class="col-md-4">
+
+                <h2 th:text="${totalMovies}">100+</h2>
+
+                <p>Movies Available</p>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <h2>Easy</h2>
+
+                <p>Online Booking</p>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <h2>24/7</h2>
+
+                <p>Booking Access</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     APP PROMOTION SECTION
+===================================== -->
+
+<section class="app-promotion">
+
+    <div class="container">
+
+        <div class="promotion-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <span class="section-label">
+                        YOUR MOVIE COMPANION
+                    </span>
+
+                    <h2>
+                        Your Next Movie Adventure
+                        Starts With CineBook.
+                    </h2>
+
+                    <p>
+                        Explore movies, select your favourite seats
+                        and enjoy a seamless booking experience.
+                    </p>
+
+                    <a th:href="@{/movies}"
+                       class="btn promotion-btn">
+
+                        Explore Now
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-lg-4 text-center">
+
+                    <i class="bi bi-ticket-perforated-fill promotion-icon"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- Global JavaScript -->
+
+<script th:src="@{/js/global.js}"></script>
+
+
+<!-- Home JavaScript -->
+
+<script th:src="@{/js/home.js}"></script>
+
+</body>
+</html>
