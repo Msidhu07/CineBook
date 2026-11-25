@@ -1,77 +1,43 @@
 package com.cinebook.controller;
 
-import com.cinebook.entity.Theatre;
-import com.cinebook.service.TheatreService;
+import java.util.List;
 
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
-@RequestMapping("/theatres")
+import com.cinebook.entity.Theatre;
+import com.cinebook.repository.TheatreRepository;
+
+@RestController
+@RequestMapping("/api/theatres")
+@CrossOrigin
 public class TheatreController {
-	
-    private final TheatreService theatreService;
 
-    public TheatreController(TheatreService theatreService) {
-        this.theatreService = theatreService;
+    private final TheatreRepository theatreRepository;
+
+    public TheatreController(TheatreRepository theatreRepository) {
+        this.theatreRepository = theatreRepository;
     }
 
-    // Display all theatres
+    // Get all theatres
     @GetMapping
-    public String getAllThreate(Model model) {
-
-        model.addAttribute(
-            "theatres",
-            theatreService.getAllThreate()
-        );
-
-        model.addAttribute("theatre", new Theatre());
-
-        return "theatres";
+    public List<Theatre> getAllTheatres() {
+        return theatreRepository.findAll();
     }
 
-    // Add theatre
-    @PostMapping("/save")
-    public String saveTheatre(@ModelAttribute Theatre theatre) {
-
-        theatreService.addTheatre(theatre);
-
-        return "redirect:/theatres";
+    // Get theatre by ID
+    @GetMapping("/{id}")
+    public Theatre getTheatreById(@PathVariable Long id) {
+        return theatreRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Theatre not found"));
     }
 
-    // Edit theatre page
-    @GetMapping("/edit/{id}")
-    public String editTheatre(
-            @PathVariable Long id,
-            Model model) {
-
-        model.addAttribute(
-            "theatre",
-            theatreService.getTheatreById(id)
-        );
-
-        return "edit-theatre";
-    }
-
-    // Update theatre
-    @PostMapping("/update/{id}")
-    public String updateTheatre(
-            @PathVariable Long id,
-            @ModelAttribute Theatre theatre) {
-
-        theatreService.updateTheatre(id, theatre);
-
-        return "redirect:/theatres";
-    }
-
-    // Delete theatre
-    @GetMapping("/delete/{id}")
-    public String deleteTheatre(
-            @PathVariable Long id) {
-
-        theatreService.deleteTheatre(id);
-
-        return "redirect:/theatres";
+    // Search theatres by city
+    @GetMapping("/city/{city}")
+    public List<Theatre> getTheatresByCity(@PathVariable String city) {
+        return theatreRepository.findAll()
+                .stream()
+                .filter(theatre -> theatre.getCity() != null
+                        && theatre.getCity().equalsIgnoreCase(city))
+                .toList();
     }
 }

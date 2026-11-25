@@ -1,47 +1,49 @@
 package com.cinebook.controller;
 
-import com.cinebook.service.MovieService;
+import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
-import org.springframework.web.bind.annotation.*;
+import com.cinebook.entity.Movie;
+import com.cinebook.repository.MovieRepository;
 
 @Controller
 public class MovieController {
 
-    private final MovieService movieService;
+    private final MovieRepository movieRepository;
 
-    public MovieController(MovieService movieService) {
-
-        this.movieService = movieService;
-
+    public MovieController(MovieRepository movieRepository) {
+        this.movieRepository = movieRepository;
     }
 
+    // DISPLAY ALL MOVIES
     @GetMapping("/movies")
-    public String getMovies(Model model) {
+    public String getAllMovies(Model model) {
 
-        model.addAttribute(
-            "movies",
-            movieService.getAllMovies()
-        );
+        List<Movie> movies = movieRepository.findAll();
+
+        model.addAttribute("movies", movies);
+        model.addAttribute("pageTitle", "CineBook | Movies");
 
         return "movies";
-
     }
 
+    // DISPLAY MOVIE DETAILS
     @GetMapping("/movies/{id}")
-    public String movieDetails(
+    public String getMovieDetails(
             @PathVariable Long id,
             Model model) {
 
-        model.addAttribute(
-            "movie",
-            movieService.getMovieById(id)
-        );
+        Movie movie = movieRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Movie not found"));
+
+        model.addAttribute("movie", movie);
+        model.addAttribute("pageTitle", "CineBook | " + movie.getTitle());
 
         return "movie-details";
-
     }
-
 }

@@ -1,7 +1,6 @@
 package com.cinebook.entity;
 
 import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -28,7 +27,11 @@ public class MovieShow {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal ticketPrice;
 
-    public MovieShow() {}
+    // Default constructor
+    public MovieShow() {
+    }
+
+    // Getters and Setters
 
     public Long getId() {
         return id;
