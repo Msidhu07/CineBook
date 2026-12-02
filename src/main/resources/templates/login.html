@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,201 +12,410 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
         body {
+            font-family: Arial, Helvetica, sans-serif;
             min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(255, 61, 87, 0.12), transparent 35%),
+                linear-gradient(135deg, #0b0b14, #191929, #10101a);
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #080808, #1b1b1b);
+            padding: 20px;
             color: white;
         }
 
         .login-container {
-            width: 380px;
+            width: 100%;
+            max-width: 440px;
+            background: rgba(28, 28, 43, 0.96);
             padding: 40px;
-            background: #222;
-            border-radius: 15px;
-            box-shadow: 0 0 30px rgba(255, 0, 0, 0.15);
+            border-radius: 18px;
+            border: 1px solid #303044;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .logo {
             text-align: center;
-            font-size: 30px;
+            font-size: 34px;
             font-weight: bold;
-            color: #e50914;
+            color: #ff3d57;
             margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: white;
         }
 
         .subtitle {
             text-align: center;
-            color: #aaa;
+            color: #b8b8c7;
             margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: rgba(255, 61, 87, 0.12);
+            border: 1px solid rgba(255, 61, 87, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
         }
 
         h2 {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 10px;
+            font-size: 26px;
         }
 
-        .input-group {
+        .welcome-text {
+            text-align: center;
+            color: #9999aa;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
             margin-bottom: 20px;
         }
 
         label {
             display: block;
             margin-bottom: 8px;
-            color: #ddd;
+            color: #e5e5ed;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #444;
-            border-radius: 8px;
-            background: #111;
+            padding: 14px;
+            border: 1px solid #38384d;
+            border-radius: 9px;
+            background: #11111d;
             color: white;
             outline: none;
+            font-size: 15px;
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #777789;
         }
 
         input:focus {
-            border-color: #e50914;
+            border-color: #ff3d57;
+            box-shadow: 0 0 0 3px rgba(255, 61, 87, 0.12);
         }
 
-        button {
-            width: 100%;
-            padding: 13px;
+        .password-input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
             border: none;
+            color: #9999aa;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .toggle-password:hover {
+            color: #ff3d57;
+        }
+
+        .message {
+            padding: 13px;
             border-radius: 8px;
-            background: #e50914;
+            margin-bottom: 18px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .error-message {
+            background: rgba(255, 61, 87, 0.15);
+            color: #ff7285;
+            border: 1px solid #ff3d57;
+        }
+
+        .success-message {
+            background: rgba(46, 204, 113, 0.15);
+            color: #6be49b;
+            border: 1px solid #2ecc71;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff3d57, #e92d47);
             color: white;
+            border: none;
+            border-radius: 9px;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
+            margin-top: 8px;
             transition: 0.3s;
         }
 
-        button:hover {
-            background: #b80710;
+        .login-btn:hover {
+            background: linear-gradient(135deg, #e92d47, #d91f39);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 61, 87, 0.25);
         }
 
-        #message {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
+        .login-btn:active {
+            transform: translateY(0);
         }
 
         .register-link {
             text-align: center;
             margin-top: 25px;
-            color: #aaa;
+            color: #b8b8c7;
+            font-size: 14px;
         }
 
         .register-link a {
-            color: #e50914;
+            color: #ff3d57;
             text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #777789;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #303044;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-home a {
+            color: #b8b8c7;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .back-home a:hover {
+            color: white;
+        }
+
+        .secure-note {
+            text-align: center;
+            margin-top: 25px;
+            color: #777789;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 28px 22px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="login-container">
+<div class="login-container">
 
-        <div class="logo">🎬 CineBook</div>
-        <p class="subtitle">Your movie experience starts here</p>
+    <!-- LOGO -->
+    <div class="logo">
+        Cine<span>Book</span>
+    </div>
 
-        <h2>Login</h2>
+    <p class="subtitle">
+        Your movie experience starts here
+    </p>
 
-        <form id="loginForm">
+    <!-- ICON -->
+    <div class="welcome-icon">
+        🎬
+    </div>
 
-            <div class="input-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email"
-                       placeholder="Enter your email"
-                       required>
-            </div>
+    <h2>Welcome Back!</h2>
 
-            <div class="input-group">
-                <label for="password">Password</label>
-                <input type="password" id="password"
-                       placeholder="Enter your password"
-                       required>
-            </div>
+    <p class="welcome-text">
+        Login to continue your movie experience.
+    </p>
 
-            <button type="submit">Login</button>
+    <!-- REGISTRATION SUCCESS MESSAGE -->
+    <div class="message success-message"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
 
-            <p id="message"></p>
+    <!-- LOGIN ERROR MESSAGE -->
+    <div class="message error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
 
-        </form>
+    <!-- LOGIN FORM -->
+    <form th:action="@{/login}" method="post">
 
-        <div class="register-link">
-            Don't have an account?
-            <a href="register.html">Register</a>
+        <!-- EMAIL -->
+        <div class="form-group">
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   autocomplete="email"
+                   required>
+
         </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+
+            <label for="password">
+                Password
+            </label>
+
+            <div class="input-wrapper">
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="password-input"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                        onclick="togglePassword()">
+                    SHOW
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <!-- REGISTER LINK -->
+    <div class="register-link">
+
+        Don't have an account?
+
+        <a th:href="@{/register}">
+            Create Account
+        </a>
 
     </div>
 
-    <script>
-        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    <div class="divider">
+        OR
+    </div>
 
-            event.preventDefault();
+    <!-- BACK TO HOME -->
+    <div class="back-home">
+        <a th:href="@{/}">
+            ← Back to Home
+        </a>
+    </div>
 
-            const email = document.getElementById("email").value;
-            const password = document.getElementById("password").value;
-            const message = document.getElementById("message");
+    <!-- SECURITY NOTE -->
+    <div class="secure-note">
+        🔒 Secure login to your CineBook account
+    </div>
 
-            message.style.color = "#aaa";
-            message.textContent = "Logging in...";
+</div>
 
-            try {
+<script>
 
-                const response = await fetch("/api/users/login", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        email: email,
-                        password: password
-                    })
-                });
+    // Show / hide password
+    function togglePassword() {
 
-                const data = await response.json();
+        const passwordInput =
+            document.getElementById("password");
 
-                if (response.ok) {
+        const toggleButton =
+            document.getElementById("togglePassword");
 
-                    localStorage.setItem("cinebookToken", data.token);
-                    localStorage.setItem("cinebookUserId", data.userId);
-                    localStorage.setItem("cinebookUserName", data.name);
-                    localStorage.setItem("cinebookUserEmail", data.email);
-                    localStorage.setItem("cinebookRole", data.role);
+        if (passwordInput.type === "password") {
 
-                    message.style.color = "#4caf50";
-                    message.textContent = "Login successful!";
+            passwordInput.type = "text";
+            toggleButton.textContent = "HIDE";
 
-                    setTimeout(() => {
-                        window.location.href = "home.html";
-                    }, 1000);
+        } else {
 
-                } else {
+            passwordInput.type = "password";
+            toggleButton.textContent = "SHOW";
 
-                    message.style.color = "#ff4d4d";
-                    message.textContent = data.message || "Invalid email or password.";
+        }
+    }
 
-                }
-
-            } catch (error) {
-
-                message.style.color = "#ff4d4d";
-                message.textContent = "Unable to connect to server.";
-
-            }
-
-        });
-    </script>
+</script>
 
 </body>
 </html>

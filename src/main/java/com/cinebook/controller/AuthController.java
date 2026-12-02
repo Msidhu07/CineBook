@@ -1,3 +1,4 @@
+
 package com.cinebook.controller;
 
 import org.springframework.stereotype.Controller;
@@ -101,6 +102,11 @@ public class AuthController {
                 session.setAttribute("userName", user.getFullName());
                 session.setAttribute("userEmail", user.getEmail());
 
+                // Login success popup message
+                redirectAttributes.addFlashAttribute(
+                        "loginSuccessMessage",
+                        "Login successful! Welcome to CineBook.");
+
                 // Redirect to homepage
                 return "redirect:/";
             }
@@ -116,10 +122,17 @@ public class AuthController {
 
     // ================= LOGOUT USER =================
     @GetMapping("/logout")
-    public String logoutUser(HttpSession session) {
+    public String logoutUser(
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
 
         // Clear session
         session.invalidate();
+
+        // Logout success popup message
+        redirectAttributes.addFlashAttribute(
+                "logoutSuccessMessage",
+                "You have logged out successfully.");
 
         // Redirect to homepage
         return "redirect:/";
